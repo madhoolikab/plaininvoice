@@ -1,0 +1,11 @@
+/* Print: show only the invoice document, sized for A4/Letter. */
+.no-print { display: none !important; }
+body { background: #fff !important; margin: 0; }
+.workspace { display: block !important; padding: 0 !important; max-width: none !important; }
+.preview-wrap { overflow: visible !important; }
+.invoice {
+  box-shadow: none !important; border-radius: 0 !important;
+  max-width: none !important; width: auto !important; min-height: 0 !important;
+  margin: 0 !important;
+}
+@page { margin: 12mm; }

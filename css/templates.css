@@ -1,0 +1,68 @@
+/* Invoice document styles — shared structure + 6 templates.
+   .tpl-classic is free; the rest are Pro. */
+
+.invoice { color: #222; font-size: 14px; line-height: 1.5; }
+.invoice .inv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 2rem; }
+.invoice .inv-logo { max-height: 64px; max-width: 180px; object-fit: contain; }
+.invoice .inv-title { font-size: 2rem; font-weight: 700; letter-spacing: 0.02em; margin: 0; }
+.invoice .inv-meta { text-align: right; font-size: 0.85rem; }
+.invoice .inv-meta div { margin-bottom: 0.15rem; }
+.invoice .inv-parties { display: flex; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+.invoice .party h3 { margin: 0 0 0.3rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+.invoice .party .party-name { font-weight: 600; }
+.invoice .party .party-address { white-space: pre-line; font-size: 0.9em; }
+
+.invoice table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.invoice th { text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.5rem 0.4rem; }
+.invoice td { padding: 0.55rem 0.4rem; border-bottom: 1px solid #eee; vertical-align: top; }
+.invoice th.num, .invoice td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.invoice .inv-totals { margin-left: auto; width: 260px; font-size: 0.95em; }
+.invoice .inv-totals .trow { display: flex; justify-content: space-between; padding: 0.3rem 0.4rem; }
+.invoice .inv-totals .trow.grand { font-weight: 700; font-size: 1.15em; border-top: 2px solid #222; margin-top: 0.3rem; padding-top: 0.5rem; }
+.invoice .inv-notes { margin-top: 2.5rem; font-size: 0.85em; }
+.invoice .inv-notes h3 { margin: 0 0 0.3rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+.invoice .inv-notes p { white-space: pre-line; margin: 0; }
+.invoice .inv-brandline { margin-top: 3rem; text-align: center; font-size: 0.7rem; opacity: 0.55; }
+.invoice .inv-brandline a { color: inherit; }
+.invoice .inv-empty { opacity: 0.4; font-style: italic; }
+
+/* 1 · Classic (free) — navy headline, serif title */
+.tpl-classic .inv-title { font-family: Georgia, "Times New Roman", serif; color: #1d3557; }
+.tpl-classic th { border-bottom: 2px solid #1d3557; color: #1d3557; }
+.tpl-classic .inv-totals .trow.grand { border-top-color: #1d3557; color: #1d3557; }
+
+/* 2 · Modern (Pro) — accent band, sans */
+.tpl-modern { border-top: 10px solid #e63946; }
+.tpl-modern .inv-title { color: #e63946; font-weight: 800; letter-spacing: -0.02em; }
+.tpl-modern th { background: #fdeef0; color: #b02a35; border-bottom: none; }
+.tpl-modern .inv-totals .trow.grand { border-top-color: #e63946; color: #b02a35; }
+
+/* 3 · Minimal (Pro) — hairlines, lots of air */
+.tpl-minimal { font-size: 13px; }
+.tpl-minimal .inv-title { font-weight: 300; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.35em; }
+.tpl-minimal th { border-bottom: 1px solid #222; font-weight: 500; }
+.tpl-minimal td { border-bottom: 1px solid #f2f2f2; }
+.tpl-minimal .inv-totals .trow.grand { border-top-width: 1px; }
+
+/* 4 · Bold (Pro) — dark header block */
+.tpl-bold .inv-head { background: #14181f; color: #fff; margin: -18mm -16mm 2rem; padding: 14mm 16mm; }
+.tpl-bold .inv-title { color: #fff; }
+.tpl-bold .inv-meta { color: #cfd6e0; }
+.tpl-bold th { background: #14181f; color: #fff; }
+.tpl-bold .inv-totals .trow.grand { border-top-color: #14181f; }
+
+/* 5 · Elegant (Pro) — serif throughout, gold rules */
+.tpl-elegant { font-family: Georgia, "Times New Roman", serif; }
+.tpl-elegant .inv-title { font-style: italic; font-weight: 400; color: #6b5b2e; }
+.tpl-elegant th { border-bottom: 2px double #b3985a; color: #6b5b2e; }
+.tpl-elegant td { border-bottom: 1px solid #efe9da; }
+.tpl-elegant .inv-totals .trow.grand { border-top: 2px double #b3985a; color: #6b5b2e; }
+
+/* 6 · Compact (Pro) — dense, small type, fits long item lists */
+.tpl-compact { font-size: 12px; padding: 12mm 14mm; }
+.tpl-compact .inv-head { margin-bottom: 1rem; }
+.tpl-compact .inv-title { font-size: 1.4rem; }
+.tpl-compact .inv-parties { margin-bottom: 1rem; }
+.tpl-compact td { padding: 0.3rem 0.35rem; }
+.tpl-compact th { padding: 0.35rem; background: #f3f5f8; border-bottom: 1px solid #d8dee9; }

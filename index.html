@@ -1,0 +1,134 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlainInvoice — Free Invoice Generator. Private, No Signup.</title>
+<meta name="description" content="Create professional PDF invoices in your browser in under a minute. Free, no signup, no watermark on your data — everything stays on your device.">
+<link rel="canonical" href="https://madhoolikab.github.io/plaininvoice/">
+<meta property="og:title" content="PlainInvoice — Free Invoice Generator. Private, No Signup.">
+<meta property="og:description" content="Create professional PDF invoices in your browser. Free, no signup, your data never leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://madhoolikab.github.io/plaininvoice/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231d3557'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PlainInvoice",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "url": "https://madhoolikab.github.io/plaininvoice/",
+  "description": "Privacy-first invoice generator for freelancers. Create professional PDF invoices in the browser with no signup; data never leaves your device.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/templates.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+
+<header class="app-header no-print">
+  <a class="brand" href="./">Plain<span>Invoice</span></a>
+  <nav>
+    <a href="free-invoice-template/">Templates</a>
+    <a href="pro.html" id="nav-pro">Pro</a>
+    <span id="pro-badge" class="pro-badge" hidden>PRO</span>
+  </nav>
+</header>
+
+<main class="workspace">
+  <!-- ───────── Editor ───────── -->
+  <section class="editor no-print" aria-label="Invoice editor">
+
+    <div class="panel">
+      <h2>Template</h2>
+      <div class="template-picker" id="template-picker"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Your business</h2>
+      <label>Business / your name
+        <input id="from-name" placeholder="Jane Doe Design">
+      </label>
+      <label>Address &amp; details
+        <textarea id="from-address" rows="3" placeholder="123 Main St&#10;Springfield&#10;jane@example.com"></textarea>
+      </label>
+      <div id="logo-row">
+        <label class="inline-label">Logo <span class="lock" data-lock hidden>Pro</span>
+          <input type="file" id="from-logo" accept="image/*">
+        </label>
+        <button type="button" id="logo-clear" class="link-btn" hidden>Remove logo</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Bill to</h2>
+      <div id="clients-row" class="clients-row">
+        <select id="client-select"><option value="">Saved clients…</option></select>
+        <button type="button" id="client-save" class="link-btn">Save client</button>
+        <span class="lock" data-lock hidden>Pro</span>
+      </div>
+      <label>Client name
+        <input id="to-name" placeholder="Acme Corp">
+      </label>
+      <label>Client address &amp; details
+        <textarea id="to-address" rows="3" placeholder="45 Client Ave&#10;Metropolis&#10;billing@acme.com"></textarea>
+      </label>
+    </div>
+
+    <div class="panel">
+      <h2>Invoice details</h2>
+      <div class="grid-2">
+        <label>Invoice number
+          <input id="inv-number" placeholder="INV-001">
+        </label>
+        <label>Currency
+          <select id="inv-currency"></select>
+        </label>
+        <label>Date
+          <input type="date" id="inv-date">
+        </label>
+        <label>Due date
+          <input type="date" id="inv-due">
+        </label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Line items</h2>
+      <div id="items"></div>
+      <button type="button" id="item-add" class="secondary-btn">+ Add item</button>
+      <div class="grid-2 totals-inputs">
+        <label>Tax rate (%)
+          <input type="number" id="inv-tax" min="0" step="0.01" placeholder="0">
+        </label>
+        <label>Discount (%)
+          <input type="number" id="inv-discount" min="0" step="0.01" placeholder="0">
+        </label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Notes &amp; payment terms</h2>
+      <textarea id="inv-notes" rows="3" placeholder="Payment due within 14 days. Bank transfer to…"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btn-print" class="primary-btn">Download PDF</button>
+      <button type="button" id="btn-duplicate" class="secondary-btn">Duplicate <span class="lock" data-lock hidden>Pro</span></button>
+      <button type="button" id="btn-new" class="secondary-btn">New invoice</button>
+    </div>
+    <p class="privacy-note">Everything you type stays in this browser. Nothing is uploaded, ever. <a href="privacy.html">How it works</a>.</p>
+  </section>
+
+  <!-- ───────── Live preview ───────── -->
+  <section class="preview-wrap" aria-label="Invoice preview">
+    <div id="invoice" class="invoice tpl-classic"><!-- rendered by app.js --></div>
+  </section>
+</main>
+
+<footer class="site-footer no-print">
+  <p>PlainInvoice — free, private invoicing.
+    <a href="pro.html">Pro</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/license.js"></script>
+<script src="js/app.js"></script>
