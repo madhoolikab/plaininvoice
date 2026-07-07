@@ -2,7 +2,7 @@
 
 A privacy-first invoice generator for freelancers. Runs entirely in the browser — no server, no accounts, no analytics. Invoice data lives in localStorage and never leaves the device.
 
-**Live:** https://madhoolikab.github.io/plaininvoice/
+**Live:** https://plaininvoice-app.github.io/plaininvoice/
 
 - **Free:** unlimited invoices, Classic & Modern templates, auto-calculated totals/tax/discount, 19 currencies, print-to-PDF.
 - **Pro ($29 one-time, via Lemon Squeezy):** 4 extra templates, logo upload, saved clients, saved line-item library, one-click duplicate with auto-numbering, no footer credit.

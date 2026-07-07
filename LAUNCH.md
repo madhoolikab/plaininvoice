@@ -24,13 +24,13 @@ Lemon Squeezy is the merchant of record: they run the checkout, handle card proc
    git add js/config.js && git commit -m "Connect checkout" && git push
    ```
    GitHub Pages redeploys automatically in ~1 minute. The "Buy Pro" button goes live.
-6. **Test it:** in Lemon Squeezy, keep the store in *test mode* first, buy with the test card (`4242 4242 4242 4242`), take the license key from the receipt, and activate it at `https://madhoolikab.github.io/plaininvoice/pro.html`. When it works, flip the store to live mode (Lemon Squeezy will ask for payout details/identity — that's the part only you can do).
+6. **Test it:** in Lemon Squeezy, keep the store in *test mode* first, buy with the test card (`4242 4242 4242 4242`), take the license key from the receipt, and activate it at `https://plaininvoice-app.github.io/plaininvoice/pro.html`. When it works, flip the store to live mode (Lemon Squeezy will ask for payout details/identity — that's the part only you can do).
 
 ## Part 2 — Distribution (~15 min once, then optional)
 
 Traffic is what turns this into revenue. The SEO pages will compound over 2–6 months on their own, but each of these gives an immediate backlink and trickle of visitors. Honest listings only — the tool genuinely is free and private, so say exactly that.
 
-**Submit the URL (`https://madhoolikab.github.io/plaininvoice/`) to:**
+**Submit the URL (`https://plaininvoice-app.github.io/plaininvoice/`) to:**
 
 - [ ] **Google Search Console** — https://search.google.com/search-console → add property → submit `sitemap.xml`. This is the highest-value 3 minutes on this list.
 - [ ] **AlternativeTo** — https://alternativeto.net/manage-item/ (list as alternative to Invoice Simple / Zoho Invoice / invoice-generator.com)
@@ -58,12 +58,9 @@ Traffic is what turns this into revenue. The SEO pages will compound over 2–6 
 
 ## Hiding your username from the URL
 
-The site content never shows your name, but the GitHub Pages URL (`madhoolikab.github.io/...`) contains your GitHub username. Two fixes, in order of preference:
+**Done (July 2026):** the repo lives in the `plaininvoice-app` GitHub org and the site is served from `https://plaininvoice-app.github.io/plaininvoice/`. Commit history uses a neutral author identity, and the repo's local git config keeps future commits neutral — don't commit with a personal `user.name`/`user.email`.
 
-1. **Custom domain (~$10/yr, best for SEO too).** Buy something like `plaininvoice.com` (Namecheap/Porkbun), then: repo → Settings → Pages → Custom domain, add the DNS records GitHub shows, and ask Claude Code to update `SITE_URL`, every canonical/OG URL, and `sitemap.xml` to the new domain.
-2. **Free GitHub organization (5 min, $0).** Create an org at https://github.com/organizations/plan (choose Free) named e.g. `plaininvoice-app`, then transfer the repo (repo → Settings → Danger Zone → Transfer, or ask Claude Code to run the transfer via `gh api` once the org exists). Re-enable Pages after transfer. New URL: `plaininvoice-app.github.io/plaininvoice` — no personal username. Claude Code can then update all hardcoded URLs in one pass.
-
-Either way the old URL should redirect or be resubmitted in Search Console — do the switch *before* heavy distribution if the URL matters to you.
+Optional upgrade later: a custom domain (~$10/yr, helps SEO trust). Buy something like `plaininvoice.com` (Namecheap/Porkbun), then: repo → Settings → Pages → Custom domain, add the DNS records GitHub shows, and ask Claude Code to update `SITE_URL`, every canonical/OG URL, and `sitemap.xml` to the new domain. Resubmit the site in Search Console after any URL change.
 
 ## Support
 

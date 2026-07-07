@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-PlainInvoice — privacy-first invoice generator. Static site, **zero dependencies, zero build step**. Live at https://madhoolikab.github.io/plaininvoice/ via GitHub Pages (main branch, root). Pushing to `main` deploys automatically in ~1 minute.
+PlainInvoice — privacy-first invoice generator. Static site, **zero dependencies, zero build step**. Live at https://plaininvoice-app.github.io/plaininvoice/ via GitHub Pages (main branch, root). Pushing to `main` deploys automatically in ~1 minute.
 
 ## Architecture
 

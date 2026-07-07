@@ -16,5 +16,5 @@ window.PLAININVOICE_CONFIG = {
   CHECKOUT_URL: "",
   PRICE_LABEL: "$29 one-time",
   LICENSE_VALIDATE_URL: "https://api.lemonsqueezy.com/v1/licenses/validate",
-  SITE_URL: "https://madhoolikab.github.io/plaininvoice/",
+  SITE_URL: "https://plaininvoice-app.github.io/plaininvoice/",
 };
