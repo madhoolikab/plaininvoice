@@ -4,10 +4,11 @@
 
   var DOC_KEY = "plaininvoice.doc";
   var CLIENTS_KEY = "plaininvoice.clients";
+  var ITEMLIB_KEY = "plaininvoice.itemlib";
 
   var TEMPLATES = [
     { id: "classic", name: "Classic", color: "#1d3557", pro: false },
-    { id: "modern", name: "Modern", color: "#e63946", pro: true },
+    { id: "modern", name: "Modern", color: "#e63946", pro: false },
     { id: "minimal", name: "Minimal", color: "#999999", pro: true },
     { id: "bold", name: "Bold", color: "#14181f", pro: true },
     { id: "elegant", name: "Elegant", color: "#b3985a", pro: true },
@@ -77,6 +78,20 @@
   function saveClients(list) {
     try {
       localStorage.setItem(CLIENTS_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function loadItemLib() {
+    try {
+      return JSON.parse(localStorage.getItem(ITEMLIB_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveItemLib(list) {
+    try {
+      localStorage.setItem(ITEMLIB_KEY, JSON.stringify(list));
     } catch (e) {}
   }
 
@@ -271,7 +286,7 @@
     var wrap = $("#items");
     wrap.innerHTML = "";
     var head = el("div", "items-head");
-    ["Description", "Qty", "Rate", "Amount", ""].forEach(function (h) {
+    ["Description", "Qty", "Rate", "Amount", "", ""].forEach(function (h) {
       head.appendChild(el("span", null, h));
     });
     wrap.appendChild(head);
@@ -298,6 +313,19 @@
       }
       updateAmount();
 
+      var save = el("button", "item-save", "☆");
+      save.type = "button";
+      save.title = "Save to item library for reuse (Pro)";
+      save.addEventListener("click", function () {
+        if (!gatePro("The saved-items library")) return;
+        if (!it.desc) { alert("Give the item a description first."); return; }
+        var lib = loadItemLib().filter(function (x) { return x.desc !== it.desc; });
+        lib.push({ desc: it.desc, qty: Number(it.qty) || 1, rate: Number(it.rate) || 0 });
+        saveItemLib(lib);
+        renderItemLibSelect();
+        alert('Saved "' + it.desc + '" — insert it on any future invoice from the "Saved items" list.');
+      });
+
       var rm = el("button", "item-remove", "×");
       rm.type = "button";
       rm.title = "Remove item";
@@ -308,8 +336,22 @@
         update();
       });
 
-      [desc, qty, rate, amount, rm].forEach(function (n) { row.appendChild(n); });
+      [desc, qty, rate, amount, save, rm].forEach(function (n) { row.appendChild(n); });
       wrap.appendChild(row);
+    });
+  }
+
+  function renderItemLibSelect() {
+    var sel = $("#itemlib-select");
+    var lib = loadItemLib();
+    sel.innerHTML = "";
+    var opt0 = el("option", null, lib.length ? "Saved items…" : "No saved items yet — ☆ a row to save it");
+    opt0.value = "";
+    sel.appendChild(opt0);
+    lib.forEach(function (it, i) {
+      var o = el("option", null, it.desc + " (" + money(it.rate, state.currency) + ")");
+      o.value = String(i);
+      sel.appendChild(o);
     });
   }
 
@@ -379,6 +421,7 @@
     cur.addEventListener("change", function () {
       state.currency = cur.value;
       renderItemsEditor();
+      renderItemLibSelect();
       update();
     });
 
@@ -438,6 +481,27 @@
       alert('Saved "' + state.to.name + '".');
     });
 
+    // Saved item library (Pro)
+    var itemSel = $("#itemlib-select");
+    itemSel.addEventListener("mousedown", function (e) {
+      if (!isPro()) {
+        e.preventDefault();
+        gatePro("The saved-items library");
+      }
+    });
+    itemSel.addEventListener("change", function () {
+      var lib = loadItemLib();
+      var it = lib[Number(itemSel.value)];
+      itemSel.value = "";
+      if (!it) return;
+      // Replace a single empty starter row instead of appending after it
+      var last = state.items[state.items.length - 1];
+      if (state.items.length === 1 && last && !last.desc && !(Number(last.rate) || 0)) state.items.pop();
+      state.items.push({ desc: it.desc, qty: it.qty, rate: it.rate });
+      renderItemsEditor();
+      update();
+    });
+
     // Items
     $("#item-add").addEventListener("click", function () {
       state.items.push({ desc: "", qty: 1, rate: 0 });
@@ -477,6 +541,7 @@
     renderTemplatePicker();
     renderItemsEditor();
     renderClientsSelect();
+    renderItemLibSelect();
     renderPreview();
   }
 

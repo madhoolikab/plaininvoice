@@ -13,7 +13,7 @@ Lemon Squeezy is the merchant of record: they run the checkout, handle card proc
    - Name: `PlainInvoice Pro`
    - Price: **$29**, one-time purchase
    - In the product's settings, enable **"Generate license keys"** (set activation limit to something generous like 5).
-   - Description (paste): *Unlocks all 6 invoice templates, logo upload, saved clients, one-click invoice duplication, and removes the footer credit line. One-time purchase — no subscription. Your invoice data always stays on your own device.*
+   - Description (paste): *Unlocks four extra invoice templates, logo upload, saved clients, a saved line-item library, one-click invoice duplication, and removes the footer credit line. One-time purchase — no subscription. Your invoice data always stays on your own device.*
 3. Click **Share** on the product and copy the checkout link (looks like `https://yourstore.lemonsqueezy.com/buy/xxxxxxxx-xxxx-...`).
 4. Open `js/config.js` in this repo and paste it:
    ```js
@@ -55,6 +55,15 @@ Traffic is what turns this into revenue. The SEO pages will compound over 2–6 
 - **Weeks 1–4:** indexing; a few visits/day from directories. Revenue $0–50.
 - **Months 2–6:** long-tail pages ("self employed invoice template", etc.) start ranking; typical conversion for a tool like this is 0.5–2% of engaged visitors. 20–40 sales/month ≈ **$550–1,100** — the target band. Not guaranteed; it scales with rankings.
 - **Boosters (optional, later):** a custom domain (~$10/yr) noticeably helps SEO trust — buy one, point it in repo Settings → Pages, and update `SITE_URL` in `js/config.js`, the canonicals, and `sitemap.xml`. Adding 2–3 more landing pages per month (e.g. "photography invoice template", "invoice template UK") compounds; ask Claude Code to generate them in this repo's style.
+
+## Hiding your username from the URL
+
+The site content never shows your name, but the GitHub Pages URL (`madhoolikab.github.io/...`) contains your GitHub username. Two fixes, in order of preference:
+
+1. **Custom domain (~$10/yr, best for SEO too).** Buy something like `plaininvoice.com` (Namecheap/Porkbun), then: repo → Settings → Pages → Custom domain, add the DNS records GitHub shows, and ask Claude Code to update `SITE_URL`, every canonical/OG URL, and `sitemap.xml` to the new domain.
+2. **Free GitHub organization (5 min, $0).** Create an org at https://github.com/organizations/plan (choose Free) named e.g. `plaininvoice-app`, then transfer the repo (repo → Settings → Danger Zone → Transfer, or ask Claude Code to run the transfer via `gh api` once the org exists). Re-enable Pages after transfer. New URL: `plaininvoice-app.github.io/plaininvoice` — no personal username. Claude Code can then update all hardcoded URLs in one pass.
+
+Either way the old URL should redirect or be resubmitted in Search Console — do the switch *before* heavy distribution if the URL matters to you.
 
 ## Support
 
